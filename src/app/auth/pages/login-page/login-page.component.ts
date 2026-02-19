@@ -25,7 +25,6 @@ export class LoginPageComponent {
     console.log('submitted', { email, password });
   }
 
-  // helpers pa' template
   get email() { return this.form.controls.email; }
   get password() { return this.form.controls.password; }
 }

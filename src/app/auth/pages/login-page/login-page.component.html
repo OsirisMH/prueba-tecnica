@@ -17,8 +17,8 @@
 
         @if (email.touched && email.invalid) {
           <p class="text-xs text-red-600">
-            @if (email.errors?.['required']) { El correo es requerido. }
-            @else if (email.errors?.['email']) { Ingresa un correo válido. }
+            @if (email.errors?.['required']) { El correo es requerido }
+            @else if (email.errors?.['email']) { Ingresa un correo válido }
           </p>
         }
       </div>
@@ -29,8 +29,8 @@
 
         @if (password.touched && password.invalid) {
           <p class="text-xs text-red-600">
-            @if (password.errors?.['required']) { La contraseña es requerida. }
-            @else if (password.errors?.['minlength']) { Mínimo 6 caracteres. }
+            @if (password.errors?.['required']) { La contraseña es requerida }
+            @else if (password.errors?.['minlength']) { Mínimo 6 caracteres }
           </p>
         }
       </div>
