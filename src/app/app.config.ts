@@ -20,6 +20,6 @@ export const appConfig: ApplicationConfig = {
       errorInterceptor,
     ])),
     provideTanStackQuery(queryClient),
-    provideI18n()
+    provideI18n(),
   ]
 };

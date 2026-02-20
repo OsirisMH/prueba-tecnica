@@ -1,9 +1,12 @@
 {
   "core": {
+    "language": "Language",
     "action": {
       "save": "Save",
       "cancel": "Cancel",
-      "close": "Close"
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next"
     },
     "errors": {
       "accessDenied": "Access denied",
@@ -14,6 +17,12 @@
       "required": "This field is required",
       "minLength": "Minimum {{min}} characters",
       "invalidEmail": "Enter a valid email address"
+    },
+    "vocabulary": {
+      "today": "Today",
+      "month": "Month",
+      "week": "Week",
+      "day": "Day"
     }
   },
   "auth": {
@@ -37,9 +46,13 @@
     }
   },
   "booking": {
+    "calendar": {
+      "title": "Calendar overview"
+    },
     "page": {
-      "title": "Meeting room bookings",
-      "subtitle": "Plan and manage reservations"
+      "abbreviation": "MR",
+      "title": "Room bookings",
+      "subtitle": "Plan and manage reservations for the different meeting spaces"
     },
     "action": {
       "new": "New booking",
@@ -58,14 +71,14 @@
       },
       "validation": {
         "required": "This field is required",
-        "endAfterStart": "End date must be after the start date"
+        "endAfterStart": "The end date must be after the start date"
       }
     },
     "toast": {
       "created": "Booking created successfully",
       "updated": "Booking updated",
       "approved": "Booking approved",
-      "conflict": "That time slot is already booked"
+      "conflict": "This time slot is already booked"
     },
     "table": {
       "empty": "No bookings found"

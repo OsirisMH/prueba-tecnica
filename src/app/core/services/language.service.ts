@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 
 @Injectable({
@@ -6,8 +6,10 @@ import { TranslocoService } from '@jsverse/transloco';
 })
 export class LanguageService {
   private translocoService = inject(TranslocoService);
+  locale = signal<'es' | 'en'>('es');
 
   switchLanguage(language: 'es' | 'en') {
+    this.locale.set(language);
     this.translocoService.setActiveLang(language);
   }
 }

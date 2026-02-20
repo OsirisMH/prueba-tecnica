@@ -1,9 +1,12 @@
 {
   "core": {
+    "language": "Idioma",
     "action": {
       "save": "Guardar",
       "cancel": "Cancelar",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "previous": "Anterior",
+      "next": "Siguiente"
     },
     "errors": {
       "accessDenied": "Acceso denegado",
@@ -14,6 +17,12 @@
       "required": "Este campo es obligatorio",
       "minLength": "Mínimo {{min}} caracteres",
       "invalidEmail": "Ingresa un correo electrónico válido"
+    },
+    "vocabulary": {
+      "today": "Hoy",
+      "month": "Mes",
+      "week": "Semana",
+      "day": "Día"
     }
   },
   "auth": {
@@ -37,9 +46,13 @@
     }
   },
   "booking": {
+    "calendar": {
+      "title": "Vista general del calendario"
+    },
     "page": {
+      "abbreviation": "RS",
       "title": "Reservas de salas",
-      "subtitle": "Planifica y gestiona las reservas"
+      "subtitle": "Planifica y gestiona las reservas de los diferentes espacios de reuniones"
     },
     "action": {
       "new": "Nueva reserva",
