@@ -1,0 +1,74 @@
+{
+  "core": {
+    "action": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "close": "Cerrar"
+    },
+    "errors": {
+      "accessDenied": "Acceso denegado",
+      "unexpected": "Ocurrió un error inesperado",
+      "network": "Error de red. Inténtalo de nuevo."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio",
+      "minLength": "Mínimo {{min}} caracteres",
+      "invalidEmail": "Ingresa un correo electrónico válido"
+    }
+  },
+  "auth": {
+    "page": {
+      "title": "Iniciar sesión"
+    },
+    "form": {
+      "label": {
+        "email": "Correo electrónico",
+        "password": "Contraseña"
+      },
+      "placeholder": {
+        "email": "usuario@dominio.com"
+      }
+    },
+    "action": {
+      "login": "Iniciar sesión"
+    },
+    "toast": {
+      "welcome": "¡Bienvenido de nuevo!"
+    }
+  },
+  "booking": {
+    "page": {
+      "title": "Reservas de salas",
+      "subtitle": "Planifica y gestiona las reservas"
+    },
+    "action": {
+      "new": "Nueva reserva",
+      "approve": "Aprobar",
+      "reject": "Rechazar"
+    },
+    "form": {
+      "label": {
+        "room": "Sala",
+        "start": "Inicio",
+        "end": "Fin",
+        "notes": "Notas"
+      },
+      "placeholder": {
+        "notes": "Agrega una nota (opcional)"
+      },
+      "validation": {
+        "required": "Este campo es obligatorio",
+        "endAfterStart": "La fecha de fin debe ser posterior a la de inicio"
+      }
+    },
+    "toast": {
+      "created": "Reserva creada correctamente",
+      "updated": "Reserva actualizada",
+      "approved": "Reserva aprobada",
+      "conflict": "Ese horario ya está reservado"
+    },
+    "table": {
+      "empty": "No se encontraron reservas"
+    }
+  }
+}

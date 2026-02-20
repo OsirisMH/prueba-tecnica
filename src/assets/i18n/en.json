@@ -1,0 +1,74 @@
+{
+  "core": {
+    "action": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close"
+    },
+    "errors": {
+      "accessDenied": "Access denied",
+      "unexpected": "An unexpected error occurred",
+      "network": "Network error. Please try again."
+    },
+    "validation": {
+      "required": "This field is required",
+      "minLength": "Minimum {{min}} characters",
+      "invalidEmail": "Enter a valid email address"
+    }
+  },
+  "auth": {
+    "page": {
+      "title": "Sign in"
+    },
+    "form": {
+      "label": {
+        "email": "Email",
+        "password": "Password"
+      },
+      "placeholder": {
+        "email": "user@domain.com"
+      }
+    },
+    "action": {
+      "login": "Sign in"
+    },
+    "toast": {
+      "welcome": "Welcome back!"
+    }
+  },
+  "booking": {
+    "page": {
+      "title": "Meeting room bookings",
+      "subtitle": "Plan and manage reservations"
+    },
+    "action": {
+      "new": "New booking",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "form": {
+      "label": {
+        "room": "Room",
+        "start": "Start",
+        "end": "End",
+        "notes": "Notes"
+      },
+      "placeholder": {
+        "notes": "Add a note (optional)"
+      },
+      "validation": {
+        "required": "This field is required",
+        "endAfterStart": "End date must be after the start date"
+      }
+    },
+    "toast": {
+      "created": "Booking created successfully",
+      "updated": "Booking updated",
+      "approved": "Booking approved",
+      "conflict": "That time slot is already booked"
+    },
+    "table": {
+      "empty": "No bookings found"
+    }
+  }
+}

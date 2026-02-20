@@ -4,11 +4,11 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
-    "types": []
+    "types": [],
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "src/app/features/meeting-room-booking/data-access"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]
