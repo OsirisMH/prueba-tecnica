@@ -1,6 +1,6 @@
 {
   "core": {
-    "language": "Language",
+    "language": "Lang",
     "action": {
       "save": "Save",
       "cancel": "Cancel",
@@ -22,7 +22,11 @@
       "today": "Today",
       "month": "Month",
       "week": "Week",
-      "day": "Day"
+      "day": "Day",
+      "optional": "Optional"
+    },
+    "select": {
+      "placeholder": "Select an option"
     }
   },
   "auth": {
@@ -50,9 +54,9 @@
       "title": "Calendar overview"
     },
     "page": {
-      "abbreviation": "MR",
+      "abbreviation": "RB",
       "title": "Room bookings",
-      "subtitle": "Plan and manage reservations for the different meeting spaces"
+      "subtitle": "Plan and manage reservations for different meeting spaces"
     },
     "action": {
       "new": "New booking",
@@ -60,25 +64,43 @@
       "reject": "Reject"
     },
     "form": {
+      "title": "New booking",
+      "subtitle": "Fill in the information to schedule the room",
+      "helper": "Make sure the information is correct before confirming.",
+      "badge": "Booking",
+      "footerHint": "Time slots are subject to availability.",
       "label": {
+        "requester": "Requester",
+        "email": "Email",
         "room": "Room",
-        "start": "Start",
-        "end": "End",
+        "department": "Department",
+        "start": "Start time",
+        "end": "End time",
         "notes": "Notes"
       },
       "placeholder": {
-        "notes": "Add a note (optional)"
+        "requester": "Enter requester name",
+        "email": "example@company.com",
+        "notes": "Add additional information if necessary"
       },
       "validation": {
         "required": "This field is required",
-        "endAfterStart": "The end date must be after the start date"
+        "email": "Enter a valid email address",
+        "maxlength": "Maximum {{requiredLength}} characters (current: {{actualLength}})",
+        "minlength": "Minimum {{requiredLength}} characters (current: {{actualLength}})",
+        "pattern": "Invalid format",
+        "min": "Minimum allowed value is {{min}}",
+        "max": "Maximum allowed value is {{max}}"
+      },
+      "action": {
+        "book": "Book"
       }
     },
     "toast": {
       "created": "Booking created successfully",
       "updated": "Booking updated",
       "approved": "Booking approved",
-      "conflict": "This time slot is already booked"
+      "conflict": "That time slot is already reserved"
     },
     "table": {
       "empty": "No bookings found"

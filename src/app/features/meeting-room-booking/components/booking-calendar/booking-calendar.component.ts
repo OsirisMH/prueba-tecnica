@@ -1,6 +1,7 @@
-import { CommonModule, registerLocaleData } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, inject, OnDestroy } from '@angular/core';
-import localeEs from '@angular/common/locales/es';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, inject, input, OnDestroy, output } from '@angular/core';
+import { Subject } from 'rxjs';
+import { TranslocoModule } from '@jsverse/transloco';
 
 import {
   DateAdapter,
@@ -15,15 +16,13 @@ import {
   CalendarView,
   CalendarDatePipe,
   CalendarDateFormatter,
+  CalendarMonthViewDay,
 } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
-import { CustomDateFormatter } from '@features/meeting-room-booking/utils/CustomDateFormatter';
-import { TranslocoModule } from '@jsverse/transloco';
 import { LanguageService } from '@core/services/language.service';
-import { Subject } from 'rxjs';
 
-registerLocaleData(localeEs);
+import { CustomDateFormatter } from '@features/meeting-room-booking/utils/CustomDateFormatter';
 
 @Component({
   selector: 'app-booking-calendar',
@@ -58,11 +57,14 @@ registerLocaleData(localeEs);
 export class BookingCalendarComponent implements OnDestroy {
   private lang = inject(LanguageService);
   private cdr = inject(ChangeDetectorRef);
+
   readonly CalendarView = CalendarView;
+
+  events = input<CalendarEvent[]>([]);
+  onSelectDate = output<CalendarMonthViewDay>();
 
   viewDate = new Date();
   view: CalendarView = CalendarView.Month;
-  events: CalendarEvent[] = [];
 
   readonly refresh = new Subject<void>();
   readonly locale = this.lang.locale;
@@ -85,5 +87,12 @@ export class BookingCalendarComponent implements OnDestroy {
 
   closeOpenMonthViewDay() {
 
+  }
+
+  onClickDay(e: {
+    day: CalendarMonthViewDay;
+    sourceEvent: MouseEvent | KeyboardEvent;
+  }){
+    this.onSelectDate.emit(e.day);
   }
 }

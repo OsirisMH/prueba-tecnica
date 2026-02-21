@@ -10,8 +10,10 @@
   --color-secondary: #fbd200;
 }
 
+/* -------------------- BASE -------------------- */
 @layer base {
-  html, body {
+  html,
+  body {
     height: 100dvh;
   }
 
@@ -25,113 +27,119 @@
   h3 { @apply text-lg font-semibold tracking-tight text-gray-900; }
   p  { @apply text-sm text-gray-700; }
 
-  a {
-    @apply text-primary hover:underline underline-offset-4;
-  }
+  a { @apply text-primary hover:underline underline-offset-4; }
 
-  hr {
-    @apply my-6 border-gray-200;
-  }
+  hr { @apply my-6 border-gray-200; }
 
-  /* Form */
-  label {
-    @apply block text-sm font-medium text-gray-700;
-  }
+  label { @apply block text-sm font-medium text-gray-700 mb-1; }
 
-  ::placeholder {
-    @apply text-gray-400;
-  }
+  ::placeholder { @apply text-gray-400; }
 
+  /* Shake animation */
+  @keyframes form-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+}
+
+/* -------------------- FORM ELEMENTS -------------------- */
+@layer base {
+
+  /* Inputs generales */
   input[type="text"],
   input[type="email"],
   input[type="password"],
   input[type="number"],
   input[type="date"],
+  input[type="time"],
   textarea,
   select {
-    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm
+    @apply w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900
       outline-none transition
-      focus:border-primary focus:ring-2 focus:ring-blue-200
+      placeholder:text-gray-400
+      focus:border-primary focus:ring-2 focus:ring-primary/20
       disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed;
   }
 
   textarea {
-    @apply min-h-[96px] resize-y;
+    @apply min-h-[96px] resize-none;
   }
 
-  /* Select: custom arrow + compact, consistent topbar style */
+  /* Select flecha custom */
   select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.6rem center;
+    background-position: right 0.75rem center;
     background-size: 1rem;
 
-    @apply w-auto min-w-[96px]
-      appearance-none
-      px-3 py-1.5 pr-9
-      font-medium text-gray-800
-      shadow-sm
-      transition-all duration-150
-      hover:border-gray-400 hover:shadow
-      focus:ring-primary/20
-      active:scale-[0.98]
-      disabled:shadow-none;
+    @apply appearance-none pr-10;
   }
 
-  /* Utility: force select to behave like normal input in forms */
-  select.select-fluid {
-    @apply w-full py-2 shadow-none;
-  }
-
-  /* Checkbox / radio base (keeps native but consistent focus) */
+  /* Checkbox / radio */
   input[type="checkbox"],
   input[type="radio"] {
     @apply h-4 w-4 rounded border-gray-300 text-primary
-      focus:outline-none focus:ring-2 focus:ring-primary/20;
+      focus:outline-none focus:ring-2 focus:ring-primary/20
+      disabled:cursor-not-allowed disabled:opacity-60;
   }
 
-  /* Buttons */
+  /* -------------------- INVALID STATES -------------------- */
+
+  /* Después de interacción */
+  input.ng-invalid.ng-touched,
+  textarea.ng-invalid.ng-touched,
+  select.ng-invalid.ng-touched {
+    @apply border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200;
+  }
+
+  /* En submit aunque no estén touched */
+  form.ng-submitted input.ng-invalid,
+  form.ng-submitted textarea.ng-invalid,
+  form.ng-submitted select.ng-invalid {
+    @apply border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200;
+    animation: form-shake 320ms ease-in-out;
+  }
+
+  /* Placeholder rojo cuando inválido */
+  input.ng-invalid.ng-touched::placeholder,
+  textarea.ng-invalid.ng-touched::placeholder,
+  form.ng-submitted input.ng-invalid::placeholder,
+  form.ng-submitted textarea.ng-invalid::placeholder {
+    @apply text-red-400;
+  }
+
+  /* Checkbox/radio inválidos */
+  input[type="checkbox"].ng-invalid.ng-touched,
+  input[type="radio"].ng-invalid.ng-touched,
+  form.ng-submitted input[type="checkbox"].ng-invalid,
+  form.ng-submitted input[type="radio"].ng-invalid {
+    @apply border-red-400 text-red-600 focus:ring-red-200;
+    animation: form-shake 320ms ease-in-out;
+  }
+
+  /* -------------------- BUTTONS -------------------- */
+
   button {
-    @apply inline-flex items-center justify-center gap-2
-      rounded-lg px-3 py-2 text-sm font-medium
+    @apply cursor-pointer inline-flex items-center justify-center gap-2
+      rounded-xl px-4 py-2.5 text-sm font-medium
       transition
-      cursor-pointer
       disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  button.btn-primary {
+  button[type="submit"] {
     @apply bg-primary text-white
-      shadow-sm
-      hover:bg-blue-600 hover:shadow
-      focus:outline-none focus:ring-2 focus:ring-blue-200
+      hover:opacity-95
+      focus:outline-none focus:ring-2 focus:ring-primary/20
       active:scale-[0.98];
   }
 
-  button.btn-secondary {
-    @apply bg-white text-gray-800 border border-gray-300
-      shadow-sm
-      hover:bg-gray-50 hover:shadow
+  button[type="button"] {
+    @apply border border-gray-300 bg-white text-gray-800
+      hover:border-gray-400 hover:bg-gray-50
       focus:outline-none focus:ring-2 focus:ring-gray-200
       active:scale-[0.98];
-  }
-
-  button.btn-ghost {
-    @apply bg-transparent text-gray-800
-      hover:bg-gray-100
-      focus:outline-none focus:ring-2 focus:ring-gray-200
-      active:scale-[0.98];
-  }
-
-  button.btn-danger {
-    @apply bg-red-500 text-white
-      shadow-sm
-      hover:bg-red-600 hover:shadow
-      focus:outline-none focus:ring-2 focus:ring-red-200
-      active:scale-[0.98];
-  }
-
-  /* Disabled link-like button */
-  button:disabled {
-    @apply shadow-none;
   }
 }

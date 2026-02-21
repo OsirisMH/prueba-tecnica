@@ -96,23 +96,27 @@
               <mwl-calendar-month-view
                 class="max-h-full"
                 [viewDate]="viewDate"
-                [events]="events"
+                [events]="events()"
                 [refresh]="refresh"
+                (dayClicked)="onClickDay($event)"
+                [locale]="locale()"
               />
             }
             @case (CalendarView.Week) {
               <mwl-calendar-week-view
                 class="max-h-full"
                 [viewDate]="viewDate"
-                [events]="events"
+                [events]="events()"
                 [refresh]="refresh"
+                [locale]="locale()"
               />
             }
             @case (CalendarView.Day) {
               <mwl-calendar-day-view
                 [viewDate]="viewDate"
-                [events]="events"
+                [events]="events()"
                 [refresh]="refresh"
+                [locale]="locale()"
               />
             }
           }

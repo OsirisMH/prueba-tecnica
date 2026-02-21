@@ -22,7 +22,11 @@
       "today": "Hoy",
       "month": "Mes",
       "week": "Semana",
-      "day": "Día"
+      "day": "Día",
+      "optional": "Opcional"
+    },
+    "select": {
+      "placeholder": "Selecciona una opción"
     }
   },
   "auth": {
@@ -60,18 +64,36 @@
       "reject": "Rechazar"
     },
     "form": {
+      "title": "Nueva reservación",
+      "subtitle": "Completa la información para programar la sala",
+      "helper": "Asegúrate de que los datos sean correctos antes de confirmar.",
+      "badge": "Reserva",
+      "footerHint": "Los horarios están sujetos a disponibilidad.",
       "label": {
+        "requester": "Solicitante",
+        "email": "Correo electrónico",
         "room": "Sala",
-        "start": "Inicio",
-        "end": "Fin",
+        "department": "Departamento",
+        "start": "Hora de inicio",
+        "end": "Hora de fin",
         "notes": "Notas"
       },
       "placeholder": {
-        "notes": "Agrega una nota (opcional)"
+        "requester": "Ingresa el nombre del solicitante",
+        "email": "ejemplo@empresa.com",
+        "notes": "Agrega información adicional si es necesario"
       },
       "validation": {
         "required": "Este campo es obligatorio",
-        "endAfterStart": "La fecha de fin debe ser posterior a la de inicio"
+        "email": "Ingresa un correo válido",
+        "maxlength": "Máximo {{requiredLength}} caracteres (actual: {{actualLength}})",
+        "minlength": "Mínimo {{requiredLength}} caracteres (actual: {{actualLength}})",
+        "pattern": "Formato inválido",
+        "min": "El valor mínimo permitido es {{min}}",
+        "max": "El valor máximo permitido es {{max}}"
+      },
+      "action": {
+        "book": "Reservar"
       }
     },
     "toast": {

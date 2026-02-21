@@ -6,9 +6,8 @@ import { TranslocoHttpLoader } from './transloco.loader';
 export const provideI18n = () =>
   provideTransloco({
     config: {
-      availableLangs: ['en', 'es'],
+      availableLangs: ['es', 'en'],
       defaultLang: 'es',
-      fallbackLang: 'es',
       reRenderOnLangChange: true,
       prodMode: environment.production,
     },
