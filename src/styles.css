@@ -201,3 +201,8 @@
     transform: rotate(360deg);
   }
 }
+
+#overlay-toast::backdrop {
+  position: fixed;
+  z-index: 999999;
+}

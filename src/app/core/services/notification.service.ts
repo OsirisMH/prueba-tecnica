@@ -16,8 +16,14 @@ export type I18nParams = Record<string, any>;
 export class NotificationService {
   private transloco = inject(TranslocoService);
 
+  setToTop() {
+    const overlay = document.getElementById('overlay-toast')
+    overlay?.showPopover()
+  }
+
   // ---------- Mensajes directos (como los tienes) ----------
   success(message: string, opts: NotifyOptions = {}) {
+    this.setToTop();
     return toast.success(message, {
       description: opts.description,
       duration: opts.duration ?? 4000,
@@ -25,6 +31,7 @@ export class NotificationService {
   }
 
   info(message: string, opts: NotifyOptions = {}) {
+    this.setToTop();
     return toast.info(message, {
       description: opts.description,
       duration: opts.duration ?? 4000,
@@ -32,6 +39,7 @@ export class NotificationService {
   }
 
   warning(message: string, opts: NotifyOptions = {}) {
+    this.setToTop();
     return toast.warning(message, {
       description: opts.description,
       duration: opts.duration ?? 5000,
@@ -39,6 +47,7 @@ export class NotificationService {
   }
 
   error(message: string, opts: NotifyOptions = {}) {
+    this.setToTop();
     return toast.error(message, {
       description: opts.description,
       duration: opts.duration ?? 6000,
@@ -46,6 +55,7 @@ export class NotificationService {
   }
 
   loading(message: string, opts: NotifyOptions = {}) {
+    this.setToTop();
     return toast.loading(message, {
       description: opts.description,
       duration: opts.duration ?? Number.POSITIVE_INFINITY,
@@ -53,6 +63,7 @@ export class NotificationService {
   }
 
   dismiss(id?: string | number) {
+    this.setToTop();
     return toast.dismiss(id as any);
   }
 

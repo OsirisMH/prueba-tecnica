@@ -26,7 +26,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       // 500 o desconocido
-      notify.apiError(error);
+      notify.tError('core.errors.unexpected')
 
       return throwError(() => error);
     })
