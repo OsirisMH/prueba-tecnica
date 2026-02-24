@@ -3,11 +3,9 @@ import { inject, Injectable } from '@angular/core';
 
 import { firstValueFrom } from 'rxjs';
 
-import { API_BOOKING_URL, AVAILABILITY, BOOKING, SUMMARY, urify } from '@core/config/api.config';
+import { API_BOOKING_URL, AVAILABILITY, BOOKING, ROOMS, SEARCH, urify } from '@core/config/api.config';
 
-import { BookingRecord, CreationBookingRecord } from './meeting-room-booking.types';
-
-type BookingFilters = { start: Date; end: Date };
+import { BookingFilters, BookingRecord, CreationBookingRecord } from './meeting-room-booking.types';
 
 @Injectable({
   providedIn: 'root'
@@ -15,15 +13,33 @@ type BookingFilters = { start: Date; end: Date };
 export class MeetingRoomBookingService {
   private http = inject(HttpClient);
 
-  getBookings(filters: BookingFilters): Promise<BookingRecord[]> {
-    const url = urify(API_BOOKING_URL, BOOKING, SUMMARY);
+  searchBookings(filters: BookingFilters): Promise<BookingRecord[]> {
+    const url = urify(API_BOOKING_URL, BOOKING, SEARCH);
+    let params = new HttpParams();
 
-    const params = new HttpParams({
-      fromObject: {
-        start: filters.start.toISOString(),
-        end: filters.end.toISOString(),
-      },
-    });
+    if (filters?.search) {
+      params = params.set('search', filters.search);
+    }
+
+    if (filters?.roomId) {
+      params = params.set('roomId', String(filters.roomId));
+    }
+
+    if (filters?.departmentId) {
+      params = params.set('departmentId', String(filters.departmentId));
+    }
+
+    if (filters?.statusId) {
+      params = params.set('statusId', String(filters.statusId));
+    }
+
+    if (filters?.startsAt) {
+      params = params.set('startsAt', filters.startsAt.toISOString());
+    }
+
+    if (filters?.endsAt) {
+      params = params.set('endsAt', filters.endsAt.toISOString());
+    }
 
     return firstValueFrom(this.http.get<BookingRecord[]>(url, { params }));
   }
@@ -33,7 +49,7 @@ export class MeetingRoomBookingService {
   }
 
   checkAvailability(roomId: number, startsAt: Date, endsAt: Date) {
-    const url = urify(API_BOOKING_URL, BOOKING, AVAILABILITY);
+    const url = urify(API_BOOKING_URL, ROOMS, AVAILABILITY);
     const params = new HttpParams({
       fromObject: {
         roomId,
@@ -41,7 +57,7 @@ export class MeetingRoomBookingService {
         endsAt: endsAt.toISOString(),
       },
     });
-    return firstValueFrom(this.http.get(url, { params }));
+    return firstValueFrom(this.http.get<{ isAvailable: boolean }>(url, { params }));
   }
 
   createBooking(body: CreationBookingRecord) {

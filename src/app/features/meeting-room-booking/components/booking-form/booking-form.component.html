@@ -181,7 +181,9 @@
             "
           >
             {{ t('booking.availability.check') }}
-            <!-- <span class="btn-spinner"></span> -->
+            @if (isCheckingAvailability()) {
+              <span class="btn-spinner"></span>
+            }
           </button>
         </div>
 
@@ -202,7 +204,7 @@
               {{ t('booking.availability.available') }}
             }
             @case ('not_available') {
-              {{ t('booking.availability.notAvailable') }}
+              {{ t('booking.availability.not_available') }}
             }
             @case ('error') {
               {{ t('booking.availability.error') }}
@@ -213,6 +215,11 @@
         @if (form.errors?.['timeRange']) {
           <p class="mt-2 text-xs text-red-600">
             {{ t('booking.form.validation.timeRange') }}
+          </p>
+        }
+        @if (form.errors?.['startTooOld']) {
+          <p class="mt-2 text-xs text-red-600">
+            {{ t('booking.form.validation.startTooOld', { graceTime: 30 }) }}
           </p>
         }
       </div>

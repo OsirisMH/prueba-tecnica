@@ -1,29 +1,40 @@
 {
   "core": {
-    "language": "Lang",
+    "language": "Language",
     "action": {
       "save": "Save",
       "cancel": "Cancel",
       "close": "Close",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "continue": "Continue",
+      "back": "Back",
+      "search": "Search",
+      "clear": "Clear"
     },
     "errors": {
-      "accessDenied": "Access denied",
-      "unexpected": "An unexpected error occurred",
-      "network": "Network error. Please try again."
+      "accessDenied": "You do not have permission to perform this action",
+      "unexpected": "Something went wrong",
+      "network": "Connection issue. Please try again."
     },
     "validation": {
       "required": "This field is required",
-      "minLength": "Minimum {{min}} characters",
-      "invalidEmail": "Enter a valid email address"
+      "minLength": "Must be at least {{min}} characters",
+      "invalidEmail": "Please enter a valid email address"
     },
     "vocabulary": {
+      "actives": "Active",
+      "all": "All",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
       "today": "Today",
       "month": "Month",
       "week": "Week",
       "day": "Day",
-      "optional": "Optional"
+      "optional": "Optional",
+      "loading": "Loading...",
+      "list": "List"
     },
     "select": {
       "placeholder": "Select an option"
@@ -31,22 +42,22 @@
   },
   "auth": {
     "page": {
-      "title": "Sign in"
+      "title": "Sign in to your account"
     },
     "form": {
       "label": {
-        "email": "Email",
+        "email": "Email address",
         "password": "Password"
       },
       "placeholder": {
-        "email": "user@domain.com"
+        "email": "name@company.com"
       }
     },
     "action": {
       "login": "Sign in"
     },
     "toast": {
-      "welcome": "Welcome back!"
+      "welcome": "Welcome back"
     }
   },
   "booking": {
@@ -54,56 +65,92 @@
       "title": "Calendar overview"
     },
     "page": {
-      "abbreviation": "RB",
-      "title": "Room bookings",
-      "subtitle": "Plan and manage reservations for different meeting spaces"
+      "abbreviation": "MR",
+      "title": "Meeting Room Bookings",
+      "subtitle": "Schedule and manage reservations across meeting spaces"
     },
     "action": {
-      "new": "New booking",
+      "new": "Create booking",
       "approve": "Approve",
-      "reject": "Reject"
+      "reject": "Reject",
+      "book": "Confirm booking"
     },
     "form": {
-      "title": "New booking",
-      "subtitle": "Fill in the information to schedule the room",
-      "helper": "Make sure the information is correct before confirming.",
-      "badge": "Booking",
-      "footerHint": "Time slots are subject to availability.",
+      "title": "Create booking",
+      "subtitle": "Provide the details below to reserve a meeting room",
+      "helper": "Please review all information carefully before proceeding.",
+      "footerHint": "All bookings are subject to availability.",
+      "roomPanel": {
+        "title": "Room information",
+        "emptyTitle": "No room selected",
+        "emptyNotes": "Select a room to view its capacity and additional details.",
+        "capacity": "Capacity"
+      },
       "label": {
-        "requester": "Requester",
-        "email": "Email",
-        "room": "Room",
+        "title": "Meeting title",
+        "requester": "Requested by",
+        "room": "Meeting room",
         "department": "Department",
+        "date": "Date",
         "start": "Start time",
         "end": "End time",
-        "notes": "Notes"
+        "description": "Description"
       },
       "placeholder": {
+        "search": "Search by title or description",
         "requester": "Enter requester name",
-        "email": "example@company.com",
-        "notes": "Add additional information if necessary"
+        "title": "e.g. Weekly team sync",
+        "description": "Add meeting purpose, attendees, or any relevant notes (optional)"
       },
       "validation": {
         "required": "This field is required",
-        "email": "Enter a valid email address",
+        "email": "Please enter a valid email address",
         "maxlength": "Maximum {{requiredLength}} characters (current: {{actualLength}})",
         "minlength": "Minimum {{requiredLength}} characters (current: {{actualLength}})",
         "pattern": "Invalid format",
         "min": "Minimum allowed value is {{min}}",
-        "max": "Maximum allowed value is {{max}}"
-      },
-      "action": {
-        "book": "Book"
+        "max": "Maximum allowed value is {{max}}",
+        "timeRange": "End time must be later than the start time",
+        "startTooOld": "Bookings can only start up to {{graceTime}} minutes in the past"
       }
     },
+    "availability": {
+      "title": "Availability",
+      "check": "Check availability",
+      "idle": "Select a date and time to check availability",
+      "checking": "Checking availability...",
+      "available": "This time slot is available",
+      "not_available": "This time slot is not available",
+      "error": "We couldn't verify availability. Please try again."
+    },
+    "confirm": {
+      "title": "Confirm booking",
+      "subtitle": "Review the details before confirming",
+      "review": "Summary",
+      "when": "Date & time",
+      "availabilityUnknown": "Availability has not yet been confirmed",
+      "helper": "If you need to make changes, go back and edit the information. If everything looks correct, confirm the booking.",
+      "badge": "Booking"
+    },
     "toast": {
-      "created": "Booking created successfully",
-      "updated": "Booking updated",
-      "approved": "Booking approved",
-      "conflict": "That time slot is already reserved"
+      "created": "Booking confirmed: {{folio}}",
+      "updated": "Booking successfully updated",
+      "approved": "Booking successfully approved",
+      "conflict": "The selected time slot is already reserved",
+      "error": "We couldn't complete the booking. Please try again."
     },
     "table": {
       "empty": "No bookings found"
+    },
+    "step": {
+      "room": "Room",
+      "when": "Date & time",
+      "details": "Details",
+      "confirm": "Confirmation"
+    },
+    "header": {
+      "search": "Search bookings",
+      "new": "Create booking"
     }
   }
 }

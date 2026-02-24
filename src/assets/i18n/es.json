@@ -8,7 +8,9 @@
       "previous": "Anterior",
       "next": "Siguiente",
       "continue": "Continuar",
-      "back": "Volver"
+      "back": "Volver",
+      "search": "Buscar",
+      "clear": "Limpiar"
     },
     "errors": {
       "accessDenied": "Acceso denegado",
@@ -21,11 +23,18 @@
       "invalidEmail": "Ingresa un correo electrónico válido"
     },
     "vocabulary": {
+      "actives": "activos",
+      "all": "Todas",
+      "pending": "Pendientes",
+      "approved": "Aprobadas",
+      "rejected": "Rechazadas",
       "today": "Hoy",
       "month": "Mes",
       "week": "Semana",
       "day": "Día",
-      "optional": "Opcional"
+      "optional": "Opcional",
+      "loading": "Cargando",
+      "list": "Lista"
     },
     "select": {
       "placeholder": "Selecciona una opción"
@@ -88,6 +97,7 @@
         "description": "Descripción"
       },
       "placeholder": {
+        "search": "Busca por titulo o descripcion",
         "requester": "Nombre del solicitante",
         "title": "Ej. Reunión semanal de equipo",
         "description": "Incluye el objetivo, asistentes o cualquier detalle relevante (opcional)"
@@ -100,7 +110,8 @@
         "pattern": "Formato inválido",
         "min": "El valor mínimo permitido es {{min}}",
         "max": "El valor máximo permitido es {{max}}",
-        "timeRange": "La hora de fin debe ser posterior a la hora de inicio"
+        "timeRange": "La hora de fin debe ser posterior a la hora de inicio",
+        "startTooOld": "Solo puedes reservar hasta {{graceTime}} minutos hacia atrás"
       }
     },
     "availability": {
@@ -136,6 +147,10 @@
       "when": "Fecha y hora",
       "details": "Detalles",
       "confirm": "Confirmar"
+    },
+    "header": {
+      "search": "Buscar reservas",
+      "new": "Nueva reservación"
     }
   }
 }

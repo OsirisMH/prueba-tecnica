@@ -55,6 +55,7 @@
   input[type="number"],
   input[type="date"],
   input[type="time"],
+  input[type="datetime-local"],
   textarea,
   select {
     @apply w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900

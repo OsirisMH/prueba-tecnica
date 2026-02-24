@@ -1,37 +1,47 @@
-<div class="flex h-full min-h-0 flex-col">
-  <!-- Header -->
-  <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-    <h3 class="text-lg font-semibold text-gray-900">Buscar reservas</h3>
+<ng-container *transloco="let t">
+  <div class="flex h-full min-h-0 flex-col">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <h3 class="text-lg font-semibold text-gray-900">{{ t('booking.header.search') }}</h3>
 
-    <div class="flex items-center gap-2">
-      <button type="button" (click)="openModal(bookingContent)">
-        <svg
-          class="h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M12 5v14M5 12h14"></path>
-        </svg>
-        Nueva reservación
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" (click)="openModal(bookingContent)">
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          {{ t('booking.header.new') }}
+        </button>
+      </div>
+    </div>
+
+    <app-booking-filters (onSearch)="setFilters($event)"></app-booking-filters>
+
+    <div class="min-h-0 flex-1 overflow-hidden rounded-b-xl border border-t-0 border-gray-200 bg-white">
+      <app-booking-calendar
+        class="block h-full min-h-0"
+        [events]="bookings()"
+      ></app-booking-calendar>
+
+      @if (bookingsQuery.isLoading() || bookingsQuery.isFetching()) {
+        <div class="absolute inset-0 grid place-items-center bg-white/60 backdrop-blur-[1px]">
+          <div class="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 shadow-sm">
+            <span class="btn-spinner"></span>
+            <p class="text-sm text-gray-700">
+              {{ t('core.vocabulary.loading') }}...
+            </p>
+          </div>
+        </div>
+      }
     </div>
   </div>
-
-  <!-- Filters -->
-  <app-booking-filters></app-booking-filters>
-
-  <!-- Unified split panel -->
-  <div class="min-h-0 flex-1 overflow-hidden rounded-b-xl border border-t-0 border-gray-200 bg-white">
-    <app-booking-calendar
-      class="block h-full min-h-0"
-      [events]="bookings()"
-    ></app-booking-calendar>
-  </div>
-</div>
+</ng-container>
 
 <ng-template #bookingContent let-close="close">
   <app-booking-form [submit]="close"></app-booking-form>

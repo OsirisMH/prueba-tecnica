@@ -20,3 +20,19 @@ export type CreationBookingRecord = {
   departmentId: number
   description: string;
 }
+
+export type BookingFilters = {
+  roomId?: number;
+  departmentId?: number;
+  statusId?: number;
+  search?: string;
+  startsAt?: Date;
+  endsAt?: Date;
+};
+
+export enum BookingStatus {
+  Pending = 1,
+  Approved = 2,
+  Rejected = 3,
+  Cancelled = 4
+}

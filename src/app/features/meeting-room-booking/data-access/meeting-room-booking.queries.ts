@@ -1,21 +1,19 @@
 import { injectQuery } from '@tanstack/angular-query-experimental';
-import { inject } from '@angular/core';
+import { inject, Signal } from '@angular/core';
+import { CalendarEvent } from 'angular-calendar';
 
 import { MeetingRoomBookingService } from './meeting-room-booking.service';
-import { CalendarEvent } from 'angular-calendar';
-import { getRandomEventColor } from '../utils/booking-calendar-utils';
-import { BookingRecord } from './meeting-room-booking.types';
+import { BookingFilters, BookingRecord } from './meeting-room-booking.types';
 
-export function useBookingsQuery(filters: { start: Date; end: Date }) {
+import { getRandomEventColor } from '../utils/booking-calendar-utils';
+
+export function useBookingsQuery(filters: Signal<BookingFilters>) {
   const service = inject(MeetingRoomBookingService);
 
-  const startISO = filters.start.toISOString();
-  const endISO = filters.end.toISOString();
-
   return injectQuery(() => ({
-    queryKey: ['bookings', startISO, endISO],
+    queryKey: ['bookings', filters()],
     queryFn: async () => {
-      const data = await service.getBookings(filters);
+      const data = await service.searchBookings(filters());
 
       return data.map<CalendarEvent>((b: BookingRecord) => ({
         id: b.reference,
@@ -32,8 +30,7 @@ export function useBookingsQuery(filters: { start: Date; end: Date }) {
         },
       }));
     },
-    enabled: !!filters.start && !!filters.end, // ✅ evita correr con undefined
-    staleTime: 30_000, // opcional: evita refetch spam
+    staleTime: 30_000,
   }));
 }
 

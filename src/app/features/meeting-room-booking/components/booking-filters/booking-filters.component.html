@@ -1,5 +1,5 @@
-  <!-- Search + Tabs -->
-  <section class="rounded-tl-xl rounded-tr-xl border border-gray-200 bg-white px-4 py-3">
+<ng-container *transloco="let t">
+  <section class="rounded-tl-xl rounded-tr-xl border border-gray-200 bg-white px-4 py-5">
     <!-- Tabs -->
     <div class="mb-3 flex flex-wrap gap-2">
       <button
@@ -13,86 +13,92 @@
         [class.ring-gray-200]="statusTab() !== 'all'"
         (click)="setStatusTab('all')"
       >
-        Todas
+        {{ t('core.vocabulary.all') }}
       </button>
 
       <button
         type="button"
         class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
-        [class.bg-primary]="statusTab() === 'pending'"
-        [class.text-white]="statusTab() === 'pending'"
-        [class.ring-primary]="statusTab() === 'pending'"
-        [class.bg-gray-100]="statusTab() !== 'pending'"
-        [class.text-gray-700]="statusTab() !== 'pending'"
-        [class.ring-gray-200]="statusTab() !== 'pending'"
-        (click)="setStatusTab('pending')"
+        [class.bg-primary]="statusTab() === Status.Pending"
+        [class.text-white]="statusTab() === Status.Pending"
+        [class.ring-primary]="statusTab() === Status.Pending"
+        [class.bg-gray-100]="statusTab() !== Status.Pending"
+        [class.text-gray-700]="statusTab() !== Status.Pending"
+        [class.ring-gray-200]="statusTab() !== Status.Pending"
+        (click)="setStatusTab(Status.Pending)"
       >
-        Pendientes
+        {{ t('core.vocabulary.pending') }}
       </button>
 
       <button
         type="button"
         class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
-        [class.bg-primary]="statusTab() === 'approved'"
-        [class.text-white]="statusTab() === 'approved'"
-        [class.ring-primary]="statusTab() === 'approved'"
-        [class.bg-gray-100]="statusTab() !== 'approved'"
-        [class.text-gray-700]="statusTab() !== 'approved'"
-        [class.ring-gray-200]="statusTab() !== 'approved'"
-        (click)="setStatusTab('approved')"
+        [class.bg-primary]="statusTab() === Status.Approved"
+        [class.text-white]="statusTab() === Status.Approved"
+        [class.ring-primary]="statusTab() === Status.Approved"
+        [class.bg-gray-100]="statusTab() !== Status.Approved"
+        [class.text-gray-700]="statusTab() !== Status.Approved"
+        [class.ring-gray-200]="statusTab() !== Status.Approved"
+        (click)="setStatusTab(Status.Approved)"
       >
-        Aprobadas
+        {{ t('core.vocabulary.approved') }}
       </button>
 
       <button
         type="button"
         class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
-        [class.bg-primary]="statusTab() === 'rejected'"
-        [class.text-white]="statusTab() === 'rejected'"
-        [class.ring-primary]="statusTab() === 'rejected'"
-        [class.bg-gray-100]="statusTab() !== 'rejected'"
-        [class.text-gray-700]="statusTab() !== 'rejected'"
-        [class.ring-gray-200]="statusTab() !== 'rejected'"
-        (click)="setStatusTab('rejected')"
+        [class.bg-primary]="statusTab() === Status.Rejected"
+        [class.text-white]="statusTab() === Status.Rejected"
+        [class.ring-primary]="statusTab() === Status.Rejected"
+        [class.bg-gray-100]="statusTab() !== Status.Rejected"
+        [class.text-gray-700]="statusTab() !== Status.Rejected"
+        [class.ring-gray-200]="statusTab() !== Status.Rejected"
+        (click)="setStatusTab(Status.Rejected)"
       >
-        Rechazadas
+        {{ t('core.vocabulary.rejected') }}
       </button>
     </div>
 
     <!-- Form -->
-    <form class="flex flex-wrap items-end gap-3">
-      <div class="min-w-[180px] flex-1">
-        <input type="text" placeholder="Folio..." />
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-wrap items-end gap-3">
+      <div class="min-w-45 flex-3">
+        <input formControlName="search" type="text" [placeholder]="t('booking.form.placeholder.search')" />
       </div>
 
-      <div class="w-full sm:w-[160px]">
-        <input type="date" />
+      <div class="w-full sm:w-40 flex-2">
+        <input formControlName="startsAt" type="datetime-local" />
       </div>
 
-      <div class="w-full sm:w-[130px]">
-        <input type="time" />
+      <div class="w-full sm:w-40 flex-2">
+        <input formControlName="endsAt" type="datetime-local" />
       </div>
 
-      <div class="w-full sm:w-[130px]">
-        <input type="time" />
+      <div class="w-full sm:w-50 flex-2">
+        <div class="select-spinner" [class.is-loading]="rooms.isFetching()">
+          <select id="roomId" formControlName="roomId" class="is-loading">
+            <option disabled [value]="null">{{ t('booking.form.label.department') }}</option>
+            @for (room of rooms.data(); track room.id) {
+              <option [value]="room.id">{{ room.name }}</option>
+            }
+          </select>
+        </div>
       </div>
 
-      <div class="w-full sm:w-[200px]">
-        <select>
-          <option value="">Departamento</option>
-          <option>Ventas</option>
-          <option>TI</option>
-          <option>Marketing</option>
-        </select>
+      <div class="w-full sm:w-50 flex-2">
+        <div class="select-spinner" [class.is-loading]="departments.isFetching()">
+          <select id="departmentId" formControlName="departmentId">
+            <option disabled [value]="null">{{ t('booking.form.label.room') }}</option>
+            @for (department of departments.data(); track department.id) {
+              <option [value]="department.id">{{ department.name }}</option>
+            }
+          </select>
+        </div>
       </div>
 
       <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-        <button type="button">Limpiar</button>
-        <button type="submit">Buscar</button>
+        <button type="button" (click)="onClear()">{{ t('core.action.clear') }}</button>
+        <button type="submit">{{ t('core.action.search') }}</button>
       </div>
     </form>
-
-    <div class="mt-4 flex items-center justify-start gap-3">
-      <span class="text-xs text-gray-500">0 activos</span>
-    </div>
   </section>
+</ng-container>

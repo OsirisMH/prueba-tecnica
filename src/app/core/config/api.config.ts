@@ -6,9 +6,9 @@ export const API_BOOKING_URL = '/api/bookings'
 export const API_AUTH_URL = '/api/auth'
 
 export const BOOKING = '/bookings';
-export const ROOMS = '/rooms/';
+export const ROOMS = '/rooms';
 export const DEPARTMENTS = '/departments';
-export const SUMMARY = '/summary/';
+export const SEARCH = '/search';
 export const AVAILABILITY = '/availability';
 
 export const urify = (

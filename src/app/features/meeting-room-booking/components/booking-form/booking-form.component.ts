@@ -1,23 +1,39 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoModule } from '@jsverse/transloco';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { injectMutation } from '@tanstack/angular-query-experimental';
 import { distinctUntilChanged } from 'rxjs';
+import { addMinutes } from 'date-fns/addMinutes';
+import { isBefore } from 'date-fns/isBefore';
 
 import { NotificationService } from '@core/services/notification.service';
 import { MeetingRoomBookingService } from '@features/meeting-room-booking/data-access/meeting-room-booking.service';
 
-import { FieldErrorComponent } from "@shared/components/field-error/field-error.component";
+import { FieldErrorComponent } from '@shared/components/field-error/field-error.component';
 
 import { useDepartments, useRooms } from '@shared/data-access/options/options.queries';
 
 import { CreationBookingRecord } from '@features/meeting-room-booking/data-access/meeting-room-booking.types';
 
-enum Step { ROOM, DATE, DETAILS, CONFIRM }
+enum Step {
+  ROOM,
+  DATE,
+  DETAILS,
+  CONFIRM,
+}
 
-type RoomAvailabilityState =  'idle' | 'checking' | 'available' | 'not_available' | 'error';
+type RoomAvailabilityState = 'idle' | 'checking' | 'available' | 'not_available' | 'error';
 
 @Component({
   selector: 'app-booking-form',
@@ -32,6 +48,7 @@ export class BookingFormComponent {
   step = signal<Step>(Step.ROOM);
   availability = signal<RoomAvailabilityState>('idle');
   isMutating = signal<boolean>(false);
+  isCheckingAvailability = signal<boolean>(false);
 
   private fb = inject(FormBuilder);
   private service = inject(MeetingRoomBookingService);
@@ -55,21 +72,24 @@ export class BookingFormComponent {
     },
   }));
 
-  form = this.fb.group({
-    // step 1
-    roomId: ['', [Validators.required]],
+  form = this.fb.group(
+    {
+      // step 1
+      roomId: ['', [Validators.required]],
 
-    // step 2
-    date: ['', [Validators.required]],
-    start: ['', [Validators.required]],
-    end: ['', [Validators.required]],
+      // step 2
+      date: ['', [Validators.required]],
+      start: ['', [Validators.required]],
+      end: ['', [Validators.required]],
 
-    // step 3
-    requester: ['', [Validators.required, Validators.max(120)]],
-    title: ['', [Validators.required, Validators.minLength(3)]],
-    departmentId: ['', [Validators.required]],
-    description: [''],
-  }, { validators: [this.timeRangeValidator] });
+      // step 3
+      requester: ['', [Validators.required, Validators.max(120)]],
+      title: ['', [Validators.required, Validators.minLength(3)]],
+      departmentId: ['', [Validators.required]],
+      description: [''],
+    },
+    { validators: [this.timeRangeValidator, this.startWithGraceValidator(30)] },
+  );
 
   constructor() {
     effect(() => {
@@ -89,6 +109,27 @@ export class BookingFormComponent {
     return end > start ? null : { timeRange: true };
   }
 
+  private startWithGraceValidator(graceMinutes = 30) {
+    return (group: any) => {
+      const date = group.get('date')?.value;
+      const startTime = group.get('start')?.value;
+
+      if (!date || !startTime) return null;
+
+      // Construimos Date real combinando fecha + hora
+      const startsAt = new Date(`${date}T${startTime}`);
+
+      const now = new Date();
+      const minAllowed = addMinutes(now, -graceMinutes);
+
+      if (isBefore(startsAt, minAllowed)) {
+        return { startTooOld: { graceTime: graceMinutes } };
+      }
+
+      return null;
+    };
+  }
+
   canNextStep1() {
     return this.form.controls.roomId.valid;
   }
@@ -97,7 +138,7 @@ export class BookingFormComponent {
     const dateOk = this.form.controls.date.valid;
     const startOk = this.form.controls.start.valid;
     const endOk = this.form.controls.end.valid;
-    const rangeOk = !this.form.errors?.['timeRange'];
+    const rangeOk = !this.form.errors?.['timeRange'] && !this.form.errors?.['startTooOld'];
     return dateOk && startOk && endOk && rangeOk && this.availability() === 'available';
   }
 
@@ -136,42 +177,49 @@ export class BookingFormComponent {
     if (currentStep === this.Step.CONFIRM) this.step.set(this.Step.DETAILS);
   }
 
-  roomId = toSignal(
-    this.form.controls.roomId.valueChanges.pipe(distinctUntilChanged()),
-    { initialValue: this.form.controls.roomId.value }
-  );
+  roomId = toSignal(this.form.controls.roomId.valueChanges.pipe(distinctUntilChanged()), {
+    initialValue: this.form.controls.roomId.value,
+  });
 
   departmentId = toSignal(
     this.form.controls.departmentId.valueChanges.pipe(distinctUntilChanged()),
-    { initialValue: this.form.controls.departmentId.value }
+    { initialValue: this.form.controls.departmentId.value },
   );
 
   selectedRoom = computed(() => {
     const id = this.roomId();
     const rooms = this.rooms.data() || [];
-    return rooms.find(r => r.id === Number(id)) ?? null;
+    return rooms.find((r) => r.id === Number(id)) ?? null;
   });
 
   selectedDepartment = computed(() => {
     const id = this.departmentId();
     const departments = this.departments.data() || [];
-    return departments.find(r => r.id === Number(id)) ?? null;
+    return departments.find((r) => r.id === Number(id)) ?? null;
   });
 
   checkAvailability() {
+    this.isCheckingAvailability.set(true)
     if (!this.form.controls.roomId.valid) return;
-    if (!this.form.controls.date.valid || !this.form.controls.start.valid || !this.form.controls.end.valid) return;
+    if (
+      !this.form.controls.date.valid ||
+      !this.form.controls.start.valid ||
+      !this.form.controls.end.valid
+    )
+      return;
     if (this.form.errors?.['timeRange']) return;
 
-    this.availability.set('available');
+    this.availability.set('idle');
 
-    // const { date, start, end, roomId } = this.form.getRawValue();
+    const { date, start, end, roomId } = this.form.getRawValue();
 
-    // const startAt = new Date(`${date}T${start}:00`);
-    // const endAt = new Date(`${date}T${end}:00`);
-    // this.service.checkAvailability(Number(roomId!), startAt, endAt)
-    //   .then(ok => this.availability.set(ok ? 'available' : 'not_available'))
-    //   .catch(() => this.availability.set('error'));
+    const startAt = new Date(`${date}T${start}:00`);
+    const endAt = new Date(`${date}T${end}:00`);
+    this.service
+      .checkAvailability(Number(roomId!), startAt, endAt)
+      .then(({ isAvailable }) => this.availability.set(isAvailable ? 'available' : 'not_available'))
+      .catch(() => this.availability.set('error'))
+      .finally(() => this.isCheckingAvailability.set(false));
   }
 
   today = computed(() => {
@@ -201,7 +249,7 @@ export class BookingFormComponent {
       description: rest.description!,
       requester: rest.requester!,
       startsAt,
-      endsAt
+      endsAt,
     });
   }
 
