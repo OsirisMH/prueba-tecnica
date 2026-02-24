@@ -1,7 +1,36 @@
-<div class="h-full min-h-0 grid gap-4 sm:grid-cols-[2fr_auto_1fr]">
-  <app-booking-calendar class="min-h-0" [events]="bookings()" (onSelectDate)="openModal(bookingContent, $event)"></app-booking-calendar>
-  <div class="hidden h-full w-px bg-gray-200 sm:block" aria-hidden="true"></div>
-  <app-booking-list class="min-h-0"></app-booking-list>
+<div class="flex h-full min-h-0 flex-col">
+  <!-- Header -->
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <h3 class="text-lg font-semibold text-gray-900">Buscar reservas</h3>
+
+    <div class="flex items-center gap-2">
+      <button type="button" (click)="openModal(bookingContent)">
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        Nueva reservación
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <app-booking-filters></app-booking-filters>
+
+  <!-- Unified split panel -->
+  <div class="min-h-0 flex-1 overflow-hidden rounded-b-xl border border-t-0 border-gray-200 bg-white">
+    <app-booking-calendar
+      class="block h-full min-h-0"
+      [events]="bookings()"
+    ></app-booking-calendar>
+  </div>
 </div>
 
 <ng-template #bookingContent let-close="close">

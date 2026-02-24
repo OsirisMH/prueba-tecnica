@@ -1,4 +1,4 @@
 import { NestedKeys } from '@shared/types/common';
-import en from '../../../assets/i18n/en.json';
+import es from '../../../assets/i18n/es.json';
 
-export type TranslationKey = NestedKeys<typeof en>;
+export type TranslationKey = NestedKeys<typeof es>;

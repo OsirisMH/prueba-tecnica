@@ -6,7 +6,9 @@
       "cancel": "Cancelar",
       "close": "Cerrar",
       "previous": "Anterior",
-      "next": "Siguiente"
+      "next": "Siguiente",
+      "continue": "Continuar",
+      "back": "Volver"
     },
     "errors": {
       "accessDenied": "Acceso denegado",
@@ -56,54 +58,84 @@
     "page": {
       "abbreviation": "RS",
       "title": "Reservas de salas",
-      "subtitle": "Planifica y gestiona las reservas de los diferentes espacios de reuniones"
+      "subtitle": "Planifica y gestiona las reservas de los distintos espacios de reunión"
     },
     "action": {
       "new": "Nueva reserva",
       "approve": "Aprobar",
-      "reject": "Rechazar"
+      "reject": "Rechazar",
+      "book": "Reservar"
     },
     "form": {
-      "title": "Nueva reservación",
+      "title": "Nueva reserva",
       "subtitle": "Completa la información para programar la sala",
-      "helper": "Asegúrate de que los datos sean correctos antes de confirmar.",
-      "badge": "Reserva",
+      "helper": "Verifica que los datos sean correctos antes de continuar.",
       "footerHint": "Los horarios están sujetos a disponibilidad.",
+      "roomPanel": {
+        "title": "Detalles de la sala",
+        "emptyTitle": "Selecciona una sala",
+        "emptyNotes": "Selecciona una sala para ver su capacidad y detalles aquí.",
+        "capacity": "Capacidad"
+      },
       "label": {
+        "title": "Título",
         "requester": "Solicitante",
-        "email": "Correo electrónico",
         "room": "Sala",
         "department": "Departamento",
+        "date": "Fecha",
         "start": "Hora de inicio",
         "end": "Hora de fin",
-        "notes": "Notas"
+        "description": "Descripción"
       },
       "placeholder": {
-        "requester": "Ingresa el nombre del solicitante",
-        "email": "ejemplo@empresa.com",
-        "notes": "Agrega información adicional si es necesario"
+        "requester": "Nombre del solicitante",
+        "title": "Ej. Reunión semanal de equipo",
+        "description": "Incluye el objetivo, asistentes o cualquier detalle relevante (opcional)"
       },
       "validation": {
         "required": "Este campo es obligatorio",
-        "email": "Ingresa un correo válido",
+        "email": "Ingresa un correo electrónico válido",
         "maxlength": "Máximo {{requiredLength}} caracteres (actual: {{actualLength}})",
         "minlength": "Mínimo {{requiredLength}} caracteres (actual: {{actualLength}})",
         "pattern": "Formato inválido",
         "min": "El valor mínimo permitido es {{min}}",
-        "max": "El valor máximo permitido es {{max}}"
-      },
-      "action": {
-        "book": "Reservar"
+        "max": "El valor máximo permitido es {{max}}",
+        "timeRange": "La hora de fin debe ser posterior a la hora de inicio"
       }
     },
+    "availability": {
+      "title": "Disponibilidad",
+      "check": "Verificar disponibilidad",
+      "idle": "Selecciona fecha y horario para verificar disponibilidad",
+      "checking": "Verificando disponibilidad...",
+      "available": "Se encuentra disponible",
+      "not_available": "No se encuentra disponible",
+      "error": "No fue posible verificar la disponibilidad"
+    },
+    "confirm": {
+      "title": "Confirmar reserva",
+      "subtitle": "Revisa la información antes de confirmar",
+      "review": "Revisión",
+      "when": "Fecha y hora",
+      "availabilityUnknown": "La disponibilidad aún no ha sido confirmada",
+      "helper": "Si necesitas corregir algo, regresa y edítalo. Si todo está correcto, confirma la reserva.",
+      "badge": "Reserva"
+    },
     "toast": {
-      "created": "Reserva creada correctamente",
-      "updated": "Reserva actualizada",
-      "approved": "Reserva aprobada",
-      "conflict": "Ese horario ya está reservado"
+      "created": "Reserva creada correctamente - Folio: {{folio}}",
+      "updated": "Reserva actualizada correctamente",
+      "approved": "Reserva aprobada correctamente",
+      "conflict": "El horario seleccionado ya está reservado",
+      "error": "No fue posible reservar la sala"
     },
     "table": {
       "empty": "No se encontraron reservas"
+    },
+    "step": {
+      "room": "Sala",
+      "when": "Fecha y hora",
+      "details": "Detalles",
+      "confirm": "Confirmar"
     }
   }
 }

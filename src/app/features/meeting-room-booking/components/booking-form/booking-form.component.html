@@ -1,121 +1,414 @@
 <ng-container *transloco="let t">
-  <form [formGroup]="form" (ngSubmit)="onSubmit()">
-    <!-- Header -->
-    <div class="mb-6 flex items-start justify-between gap-4">
-      <div>
-        <h2>
-          {{ t('booking.form.title') ?? t('booking.page.title') }}
-        </h2>
-        <p class="mt-1 text-gray-500">
-          {{ t('booking.form.subtitle') ?? t('booking.form.helper') }}
-        </p>
-      </div>
-
-      <span
-        class="hidden rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary ring-1 ring-primary/20 sm:inline"
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+    <!-- Stepper header -->
+    <div class="flex items-center gap-2">
+      <div
+        class="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium"
+        [class.ring-2]="step() === Step.ROOM"
+        [class.ring-primary/20]="step() === Step.ROOM"
       >
-        {{ t('booking.form.badge') ?? 'Booking' }}
-      </span>
-    </div>
-
-    <!-- Fields -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <!-- Requester -->
-      <div>
-        <label for="requester">{{ t('booking.form.label.requester') }}</label>
-        <input
-          id="requester"
-          type="text"
-          formControlName="requester"
-          [placeholder]="t('booking.form.placeholder.requester')"
-          autocomplete="name"
-        />
-        <app-field-error [control]="form.controls.requester" scope="booking.form" />
+        <span
+          class="grid h-5 w-5 place-items-center rounded-full text-xs font-semibold"
+          [class.bg-primary]="step() > Step.ROOM"
+          [class.text-white]="step() > Step.ROOM"
+          [class.bg-primary/10]="step() <= Step.ROOM"
+          [class.text-primary]="step() <= Step.ROOM"
+        >
+          {{ step() > Step.ROOM ? '✓' : '1' }}
+        </span>
+        {{ t('booking.step.room') }}
       </div>
 
-      <!-- Email -->
-      <div>
-        <label for="email">{{ t('booking.form.label.email') }}</label>
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          [placeholder]="t('booking.form.placeholder.email')"
-          autocomplete="email"
-        />
-        <app-field-error [control]="form.controls.email" scope="booking.form" />
+      <div class="h-px flex-1 bg-gray-200"></div>
+
+      <div
+        class="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium"
+        [class.ring-2]="step() === Step.DATE"
+        [class.ring-primary/20]="step() === Step.DATE"
+      >
+        <span
+          class="grid h-5 w-5 place-items-center rounded-full text-xs font-semibold"
+          [class.bg-primary]="step() > Step.DATE"
+          [class.text-white]="step() > Step.DATE"
+          [class.bg-primary/10]="step() <= Step.DATE"
+          [class.text-primary]="step() <= Step.DATE"
+        >
+          {{ step() > Step.DATE ? '✓' : '2' }}
+        </span>
+        {{ t('booking.step.when') }}
       </div>
 
-      <!-- Room -->
-      <div>
-        <label for="roomId">{{ t('booking.form.label.room') }}</label>
-        <select id="roomId" formControlName="roomId">
-          <option value="" disabled>
-            {{ t('core.select.placeholder') ?? 'Select...' }}
-          </option>
-          <option value="room-1">Room 1</option>
-          <option value="room-2">Room 2</option>
-        </select>
-        <app-field-error [control]="form.controls.roomId" scope="booking.form" />
+      <div class="h-px flex-1 bg-gray-200"></div>
+
+      <div
+        class="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium"
+        [class.ring-2]="step() === Step.DETAILS"
+        [class.ring-primary/20]="step() === Step.DETAILS"
+      >
+        <span
+          class="grid h-5 w-5 place-items-center rounded-full text-xs font-semibold"
+          [class.bg-primary]="step() > Step.DETAILS"
+          [class.text-white]="step() > Step.DETAILS"
+          [class.bg-primary/10]="step() <= Step.DETAILS"
+          [class.text-primary]="step() <= Step.DETAILS"
+        >
+          {{ step() > Step.DETAILS ? '✓' : '3' }}
+        </span>
+        {{ t('booking.step.details') }}
       </div>
 
-      <!-- Department -->
-      <div>
-        <label for="departmentId">{{ t('booking.form.label.department') }}</label>
-        <select id="departmentId" formControlName="departmentId">
-          <option value="" disabled>
-            {{ t('core.select.placeholder') ?? 'Select...' }}
-          </option>
-          <option value="dep-1">Department 1</option>
-          <option value="dep-2">Department 2</option>
-        </select>
-        <app-field-error [control]="form.controls.departmentId" scope="booking.form" />
-      </div>
+      <div class="h-px flex-1 bg-gray-200"></div>
 
-      <!-- Start -->
-      <div>
-        <label for="start">{{ t('booking.form.label.start') }}</label>
-        <input id="start" type="time" formControlName="start" />
-        <app-field-error [control]="form.controls.start" scope="booking.form" />
-      </div>
-
-      <!-- End -->
-      <div>
-        <label for="end">{{ t('booking.form.label.end') }}</label>
-        <input id="end" type="time" formControlName="end" />
-        <app-field-error [control]="form.controls.end" scope="booking.form" />
-      </div>
-
-      <!-- Notes -->
-      <div class="sm:col-span-2">
-        <label for="notes">
-          {{ t('booking.form.label.notes') }}
-          <span class="text-gray-400 text-xs">({{t('core.vocabulary.optional')}})</span>
-        </label>
-        <textarea
-          id="notes"
-          formControlName="notes"
-          [placeholder]="t('booking.form.placeholder.notes')"
-          rows="4"
-        ></textarea>
+      <div
+        class="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium"
+        [class.ring-2]="step() === Step.CONFIRM"
+        [class.ring-primary/20]="step() === Step.CONFIRM"
+      >
+        <span class="grid h-5 w-5 place-items-center rounded-full bg-primary/10 text-primary"
+          >4</span
+        >
+        {{ t('booking.step.confirm') }}
       </div>
     </div>
 
-    <!-- Footer -->
-    <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <p class="hidden text-xs text-gray-500 sm:block">
-        {{ t('booking.form.footerHint') ?? '' }}
-      </p>
+    <!-- Step 1 -->
+    @if (step() === Step.ROOM) {
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <label for="roomId">{{ t('booking.form.label.room') }}</label>
+          <div class="select-spinner" [class.is-loading]="rooms.isFetching()">
+            <select id="roomId" formControlName="roomId" class="is-loading">
+              <option value="" disabled hidden>{{ t('core.select.placeholder') }}</option>
+              @for (room of rooms.data(); track room.id) {
+                <option [value]="room.id">{{ room.name }}</option>
+              }
+            </select>
+          </div>
+          <app-field-error [control]="form.controls.roomId" scope="booking.form" />
+        </div>
 
-      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <button type="button" (click)="onCancel()">
-          {{ t('core.action.cancel') }}
-        </button>
+        <aside class="lg:col-span-5">
+          <div class="rounded-2xl border border-gray-200 bg-white p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-medium text-gray-500">
+                  {{ t('booking.form.roomPanel.title') }}
+                </p>
+                <p class="mt-1 text-sm font-semibold text-gray-900">
+                  {{ selectedRoom()?.name ?? t('booking.form.roomPanel.emptyTitle') }}
+                </p>
+              </div>
+              @if (selectedRoom()) {
+                <span
+                  class="rounded-full bg-secondary/20 px-2.5 py-1 text-xs font-medium text-gray-900 ring-1 ring-secondary/30"
+                >
+                  {{ selectedRoom()?.capacity ?? 0 }}
+                </span>
+              }
+            </div>
 
-        <button type="submit">
-          <span class="grid h-5 w-5 place-items-center rounded-md bg-white/15 text-xs">✓</span>
-          {{ t('booking.form.action.book') }}
-        </button>
+            @if (selectedRoom()) {
+              <div class="mt-4">
+                <p class="text-sm text-gray-600">{{ selectedRoom()?.description }}</p>
+              </div>
+            } @else {
+              <div class="mt-4 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4">
+                <p class="text-sm text-gray-600">{{ t('booking.form.roomPanel.emptyNotes') }}</p>
+              </div>
+            }
+          </div>
+        </aside>
+      </div>
+    }
+
+    <!-- Step 2 -->
+    @if (step() === Step.DATE) {
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <label for="date">{{ t('booking.form.label.date') }}</label>
+          <input
+            id="date"
+            type="date"
+            formControlName="date"
+            (change)="availability.set('idle')"
+            [min]="today()"
+          />
+          <app-field-error [control]="form.controls.date" scope="booking.form" />
+        </div>
+
+        <div>
+          <label for="start">{{ t('booking.form.label.start') }}</label>
+          <input
+            id="start"
+            type="time"
+            formControlName="start"
+            (change)="availability.set('idle')"
+            min="08:00"
+            max="18:00"
+            step="900"
+          />
+          <app-field-error [control]="form.controls.start" scope="booking.form" />
+        </div>
+
+        <div>
+          <label for="end">{{ t('booking.form.label.end') }}</label>
+          <input
+            id="end"
+            type="time"
+            formControlName="end"
+            (change)="availability.set('idle')"
+            min="08:00"
+            max="18:00"
+            step="900"
+          />
+          <app-field-error [control]="form.controls.end" scope="booking.form" />
+        </div>
+      </div>
+
+      <!-- availability bar -->
+      <div class="rounded-2xl border border-gray-200 bg-gray-50/50 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-sm font-medium text-gray-900">
+            {{ t('booking.availability.title') }}
+          </p>
+
+          <button
+            type="button"
+            (click)="checkAvailability()"
+            class="bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95 disabled:opacity-50 btn-inline-loading"
+            [disabled]="
+              !form.controls.date.valid || !form.controls.start.valid || !form.controls.end.valid
+            "
+          >
+            {{ t('booking.availability.check') }}
+            <!-- <span class="btn-spinner"></span> -->
+          </button>
+        </div>
+
+        <div
+          class="mt-3 text-sm"
+          [class.text-gray-500]="availability() === 'idle' || availability() === 'checking'"
+          [class.text-green-700]="availability() === 'available'"
+          [class.text-red-600]="availability() === 'not_available' || availability() === 'error'"
+        >
+          @switch (availability()) {
+            @case ('idle') {
+              {{ t('booking.availability.idle') }}
+            }
+            @case ('checking') {
+              {{ t('booking.availability.checking') }}
+            }
+            @case ('available') {
+              {{ t('booking.availability.available') }}
+            }
+            @case ('not_available') {
+              {{ t('booking.availability.notAvailable') }}
+            }
+            @case ('error') {
+              {{ t('booking.availability.error') }}
+            }
+          }
+        </div>
+
+        @if (form.errors?.['timeRange']) {
+          <p class="mt-2 text-xs text-red-600">
+            {{ t('booking.form.validation.timeRange') }}
+          </p>
+        }
+      </div>
+    }
+
+    <!-- Step 3 -->
+    @if (step() === Step.DETAILS) {
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="title">{{ t('booking.form.label.title') }}</label>
+          <input
+            id="title"
+            type="text"
+            formControlName="title"
+            [placeholder]="t('booking.form.placeholder.title')"
+          />
+          <app-field-error [control]="form.controls.title" scope="booking.form" />
+        </div>
+
+        <div>
+          <label for="departmentId">{{ t('booking.form.label.department') }}</label>
+          <div class="select-spinner" [class.is-loading]="departments.isFetching()">
+            <select id="departmentId" formControlName="departmentId">
+              <option value="" disabled hidden>{{ t('core.select.placeholder') }}</option>
+              @for (department of departments.data(); track department.id) {
+                <option [value]="department.id">{{ department.name }}</option>
+              }
+            </select>
+          </div>
+          <app-field-error [control]="form.controls.departmentId" scope="booking.form" />
+        </div>
+
+        <div>
+          <label for="requester">{{ t('booking.form.label.requester') }}</label>
+          <input
+            id="requester"
+            type="text"
+            formControlName="requester"
+            [placeholder]="t('booking.form.placeholder.requester')"
+          />
+          <app-field-error [control]="form.controls.requester" scope="booking.form" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="description">
+            {{ t('booking.form.label.description') }}
+            <span class="text-xs text-gray-400">({{ t('core.vocabulary.optional') }})</span>
+          </label>
+          <textarea
+            id="description"
+            rows="4"
+            formControlName="description"
+            [placeholder]="t('booking.form.placeholder.description')"
+          ></textarea>
+        </div>
+      </div>
+    }
+
+    <!-- Step 4 -->
+    @if (step() === Step.CONFIRM) {
+      <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-gray-900">
+              {{ t('booking.confirm.title') }}
+            </p>
+            <p class="mt-1 text-sm text-gray-500">
+              {{ t('booking.confirm.subtitle') }}
+            </p>
+          </div>
+
+          <span
+            class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary ring-1 ring-primary/20"
+          >
+            {{ t('booking.confirm.badge') }}
+          </span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <!-- Room -->
+          <div class="rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200">
+            <p class="text-xs font-medium text-gray-600">{{ t('booking.form.label.room') }}</p>
+            <p class="mt-1 text-sm font-semibold text-gray-900">
+              {{ selectedRoom()?.name ?? form.controls.roomId.value }}
+            </p>
+            @if (selectedRoom()) {
+              <p class="mt-1 text-xs text-gray-500">
+                {{ t('booking.form.roomPanel.capacity') ?? 'Capacity' }}:
+                {{ selectedRoom()?.capacity ?? 0 }}
+              </p>
+            }
+          </div>
+
+          <!-- Department -->
+          <div class="rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200">
+            <p class="text-xs font-medium text-gray-600">
+              {{ t('booking.form.label.department') }}
+            </p>
+            <p class="mt-1 text-sm font-semibold text-gray-900">
+              {{ selectedDepartment()?.name || '' }}
+            </p>
+          </div>
+
+          <!-- Date & time -->
+          <div class="rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200">
+            <p class="text-xs font-medium text-gray-600">{{ t('booking.confirm.when') }}</p>
+            <p class="mt-1 text-sm font-semibold text-gray-900">
+              {{ form.controls.date.value }} · {{ form.controls.start.value }} -
+              {{ form.controls.end.value }}
+            </p>
+
+            <p
+              class="mt-1 text-xs"
+              [class.text-green-700]="availability() === 'available'"
+              [class.text-gray-500]="availability() !== 'available'"
+            >
+              {{
+                availability() === 'available'
+                  ? t('booking.availability.available')
+                  : t('booking.confirm.availabilityUnknown')
+              }}
+            </p>
+          </div>
+
+          <!-- Requester -->
+          <div class="rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200">
+            <p class="text-xs font-medium text-gray-600">{{ t('booking.form.label.requester') }}</p>
+            <p class="mt-1 text-sm font-semibold text-gray-900">
+              {{ form.controls.requester.value }}
+            </p>
+          </div>
+
+          <!-- Title -->
+          <div class="rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200 lg:col-span-2">
+            <p class="text-xs font-medium text-gray-600">{{ t('booking.form.label.title') }}</p>
+            <p class="mt-1 text-sm font-semibold text-gray-900">
+              {{ form.controls.title.value }}
+            </p>
+          </div>
+
+          <!-- Notes -->
+          @if (form.controls.description.value) {
+            <div class="rounded-xl bg-gray-50 p-3 ring-1 ring-gray-200 lg:col-span-2">
+              <p class="text-xs font-medium text-gray-600">
+                {{ t('booking.form.label.description') }}
+              </p>
+              <p class="mt-1 text-sm text-gray-700 whitespace-pre-wrap">
+                {{ form.controls.description.value }}
+              </p>
+            </div>
+          }
+        </div>
+
+        <div class="mt-4 rounded-xl border border-dashed border-gray-300 bg-white p-3">
+          <p class="text-xs text-gray-600">
+            {{ t('booking.confirm.helper') }}
+          </p>
+        </div>
+      </div>
+    }
+
+    <!-- Stepper footer -->
+    <div
+      class="flex flex-col-reverse gap-2 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-end"
+    >
+      <button
+        type="button"
+        (click)="step() === Step.ROOM ? onCancel() : goBack()"
+        class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-900 shadow-sm hover:bg-gray-50"
+      >
+        {{ step() === Step.ROOM ? t('core.action.cancel') : t('core.action.back') }}
+      </button>
+
+      <div class="flex gap-2">
+        @if (step() < Step.CONFIRM) {
+          <button
+            type="button"
+            (click)="goNext()"
+            class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-95"
+            [disabled]="
+              (step() === Step.ROOM && !canNextStep1()) ||
+              (step() === Step.DATE && !canNextStep2()) ||
+              (step() === Step.DETAILS && !canNextStep3())
+            "
+          >
+            {{ t('core.action.continue') }}
+          </button>
+        } @else {
+          <button type="submit" [disabled]="form.invalid || availability() !== 'available'">
+            <span class="btn-inline-loading grid h-5 w-5 place-items-center rounded-md bg-white/15 text-xs">✓</span>
+            {{ t('booking.action.book') }}
+            @if (isMutating()) {
+              <span class="btn-spinner"></span>
+            }
+          </button>
+        }
       </div>
     </div>
   </form>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, inject, input, OnDestroy, output } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, inject, input, OnDestroy, output, signal } from '@angular/core';
 import { Subject } from 'rxjs';
 import { TranslocoModule } from '@jsverse/transloco';
 
@@ -23,6 +23,14 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { LanguageService } from '@core/services/language.service';
 
 import { CustomDateFormatter } from '@features/meeting-room-booking/utils/CustomDateFormatter';
+import { BookingListComponent } from "../booking-list/booking-list.component";
+
+export enum BookingView {
+  Month = 'month',
+  Week = 'week',
+  Day = 'day',
+  List = 'list'
+}
 
 @Component({
   selector: 'app-booking-calendar',
@@ -47,7 +55,8 @@ import { CustomDateFormatter } from '@features/meeting-room-booking/utils/Custom
     CalendarDayViewComponent,
     CalendarDatePipe,
     TranslocoModule,
-  ],
+    BookingListComponent
+],
   templateUrl: './booking-calendar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -58,13 +67,14 @@ export class BookingCalendarComponent implements OnDestroy {
   private lang = inject(LanguageService);
   private cdr = inject(ChangeDetectorRef);
 
-  readonly CalendarView = CalendarView;
+  readonly CalendarView = BookingView;
 
   events = input<CalendarEvent[]>([]);
   onSelectDate = output<CalendarMonthViewDay>();
 
   viewDate = new Date();
-  view: CalendarView = CalendarView.Month;
+  view = signal<BookingView>(BookingView.Month);
+  calendarView = computed(() => this.view() as unknown as CalendarView)
 
   readonly refresh = new Subject<void>();
   readonly locale = this.lang.locale;
@@ -81,8 +91,8 @@ export class BookingCalendarComponent implements OnDestroy {
     this.refresh.complete();
   }
 
-  setView(view: CalendarView) {
-    this.view = view;
+  setView(view: BookingView) {
+    this.view.set(view)
   }
 
   closeOpenMonthViewDay() {

@@ -143,3 +143,61 @@
       active:scale-[0.98];
   }
 }
+
+@layer components {
+
+  .select-spinner {
+    position: relative;
+  }
+
+  .select-spinner.is-loading::after {
+    content: "";
+    position: absolute;
+    right: 1rem; /* espacio antes de la flecha */
+    top: 50%;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-gray-300);
+    border-top-color: var(--color-gray-700);
+    transform: translateY(-50%);
+    animation: spin-loader 0.7s linear infinite;
+    pointer-events: none;
+    background-color: var(--color-gray-100);
+  }
+}
+
+@keyframes spin-loader {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* -------------------- INLINE BUTTON LOADER -------------------- */
+@layer components {
+
+  .btn-inline-loading {
+    position: relative;
+  }
+
+  .btn-inline-loading .btn-spinner {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 9999px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    animation: spin-inline 0.7s linear infinite;
+  }
+
+  /* Variante para botones claros */
+  .btn-inline-loading.btn-light .btn-spinner {
+    border: 2px solid #d1d5db;
+    border-top-color: var(--color-primary);
+  }
+}
+
+@keyframes spin-inline {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,53 +1,60 @@
 <ng-container *transloco="let t">
-  <div class="h-full mx-auto w-full max-w-7xl">
-    <div class="max-h-full min-h-full flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm">
+  <div class="h-full mx-auto w-full">
+    <div class="max-h-full min-h-full flex flex-col">
       <div class="flex flex-col gap-3 border-b border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="space-y-1">
           <h3 class="text-lg font-semibold tracking-tight text-gray-900">
-            {{ viewDate | calendarDate: view + 'ViewTitle' : locale() }}
-          </h3>
-          <p class="text-sm text-gray-500">
-            {{ t('booking.calendar.title') }}
-          </p>
+              @if (view() !== CalendarView.List) {
+                {{ viewDate | calendarDate: view() + 'ViewTitle' : locale() }}
+              } @else {
+                Reservas
+                <span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">
+                  {{ events().length }}
+                </span>
+              }
+            </h3>
         </div>
 
         <!-- Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Prev -->
-          <button
-            class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm transition hover:bg-gray-50 hover:border-gray-400 hover:shadow focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
-            mwlCalendarPreviousView
-            [view]="view"
-            [(viewDate)]="viewDate"
-            (viewDateChange)="closeOpenMonthViewDay()"
-            type="button"
-          >
-            <span class="text-base leading-none">‹</span>
-            {{ t('core.action.previous') }}
-          </button>
 
-          <!-- Today -->
-          <button
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600 hover:shadow focus:outline-none focus:ring-2 focus:ring-blue-200 active:scale-[0.98]"
-            mwlCalendarToday
-            [(viewDate)]="viewDate"
-            type="button"
-          >
-            {{ t('core.vocabulary.today') }}
-          </button>
+          @if (view() !== CalendarView.List) {
+            <!-- Prev -->
+            <button
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm transition hover:bg-gray-50 hover:border-gray-400 hover:shadow focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
+              mwlCalendarPreviousView
+              [view]="calendarView()"
+              [(viewDate)]="viewDate"
+              (viewDateChange)="closeOpenMonthViewDay()"
+              type="button"
+            >
+              <span class="text-base leading-none">‹</span>
+              {{ t('core.action.previous') }}
+            </button>
 
-          <!-- Next -->
-          <button
-            class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm transition hover:bg-gray-50 hover:border-gray-400 hover:shadow focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
-            mwlCalendarNextView
-            [view]="view"
-            [(viewDate)]="viewDate"
-            (viewDateChange)="closeOpenMonthViewDay()"
-            type="button"
-          >
-            {{ t('core.action.next') }}
-            <span class="text-base leading-none">›</span>
-          </button>
+            <!-- Today -->
+            <button
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600 hover:shadow focus:outline-none focus:ring-2 focus:ring-blue-200 active:scale-[0.98]"
+              mwlCalendarToday
+              [(viewDate)]="viewDate"
+              type="button"
+            >
+              {{ t('core.vocabulary.today') }}
+            </button>
+
+            <!-- Next -->
+            <button
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm transition hover:bg-gray-50 hover:border-gray-400 hover:shadow focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
+              mwlCalendarNextView
+              [view]="calendarView()"
+              [(viewDate)]="viewDate"
+              (viewDateChange)="closeOpenMonthViewDay()"
+              type="button"
+            >
+              {{ t('core.action.next') }}
+              <span class="text-base leading-none">›</span>
+            </button>
+          }
 
           <div class="mx-1 hidden h-7 w-px bg-gray-200 sm:block"></div>
 
@@ -56,7 +63,7 @@
               type="button"
               (click)="setView(CalendarView.Month)"
               class="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
-              [ngClass]="view === CalendarView.Month
+              [ngClass]="view() === CalendarView.Month
                 ? 'bg-white text-primary shadow-sm ring-1 ring-primary/20'
                 : 'text-gray-700 hover:bg-white/70'"
             >
@@ -67,7 +74,7 @@
               type="button"
               (click)="setView(CalendarView.Week)"
               class="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
-              [ngClass]="view === CalendarView.Week
+              [ngClass]="view() === CalendarView.Week
                 ? 'bg-white text-primary shadow-sm ring-1 ring-primary/20'
                 : 'text-gray-700 hover:bg-white/70'"
             >
@@ -78,11 +85,22 @@
               type="button"
               (click)="setView(CalendarView.Day)"
               class="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
-              [ngClass]="view === CalendarView.Day
+              [ngClass]="view() === CalendarView.Day
                 ? 'bg-white text-primary shadow-sm ring-1 ring-primary/20'
                 : 'text-gray-700 hover:bg-white/70'"
             >
               {{ t('core.vocabulary.day') }}
+            </button>
+
+            <button
+              type="button"
+              (click)="setView(CalendarView.List)"
+              class="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-gray-200 active:scale-[0.98]"
+              [ngClass]="view() === CalendarView.List
+                ? 'bg-white text-primary shadow-sm ring-1 ring-primary/20'
+                : 'text-gray-700 hover:bg-white/70'"
+            >
+              Lista
             </button>
           </div>
         </div>
@@ -90,8 +108,8 @@
 
       <!-- Body -->
       <div class="p-3 sm:p-4 flex-1 max-h-full min-h-full overflow-hidden flex flex-col">
-        <div class="rounded-xl border border-gray-200 bg-red-300 overflow-auto">
-          @switch (view) {
+        <div class="overflow-auto">
+          @switch (view()) {
             @case (CalendarView.Month) {
               <mwl-calendar-month-view
                 class="max-h-full"
@@ -118,6 +136,12 @@
                 [refresh]="refresh"
                 [locale]="locale()"
               />
+            }
+            @case (CalendarView.List) {
+              <app-booking-list
+                class="block h-full min-h-0"
+                [events]="events()"
+              ></app-booking-list>
             }
           }
         </div>

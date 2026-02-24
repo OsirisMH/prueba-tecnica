@@ -1,0 +1,98 @@
+  <!-- Search + Tabs -->
+  <section class="rounded-tl-xl rounded-tr-xl border border-gray-200 bg-white px-4 py-3">
+    <!-- Tabs -->
+    <div class="mb-3 flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
+        [class.bg-primary]="statusTab() === 'all'"
+        [class.text-white]="statusTab() === 'all'"
+        [class.ring-primary]="statusTab() === 'all'"
+        [class.bg-gray-100]="statusTab() !== 'all'"
+        [class.text-gray-700]="statusTab() !== 'all'"
+        [class.ring-gray-200]="statusTab() !== 'all'"
+        (click)="setStatusTab('all')"
+      >
+        Todas
+      </button>
+
+      <button
+        type="button"
+        class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
+        [class.bg-primary]="statusTab() === 'pending'"
+        [class.text-white]="statusTab() === 'pending'"
+        [class.ring-primary]="statusTab() === 'pending'"
+        [class.bg-gray-100]="statusTab() !== 'pending'"
+        [class.text-gray-700]="statusTab() !== 'pending'"
+        [class.ring-gray-200]="statusTab() !== 'pending'"
+        (click)="setStatusTab('pending')"
+      >
+        Pendientes
+      </button>
+
+      <button
+        type="button"
+        class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
+        [class.bg-primary]="statusTab() === 'approved'"
+        [class.text-white]="statusTab() === 'approved'"
+        [class.ring-primary]="statusTab() === 'approved'"
+        [class.bg-gray-100]="statusTab() !== 'approved'"
+        [class.text-gray-700]="statusTab() !== 'approved'"
+        [class.ring-gray-200]="statusTab() !== 'approved'"
+        (click)="setStatusTab('approved')"
+      >
+        Aprobadas
+      </button>
+
+      <button
+        type="button"
+        class="rounded-full px-3 py-1 text-xs font-semibold ring-1 transition"
+        [class.bg-primary]="statusTab() === 'rejected'"
+        [class.text-white]="statusTab() === 'rejected'"
+        [class.ring-primary]="statusTab() === 'rejected'"
+        [class.bg-gray-100]="statusTab() !== 'rejected'"
+        [class.text-gray-700]="statusTab() !== 'rejected'"
+        [class.ring-gray-200]="statusTab() !== 'rejected'"
+        (click)="setStatusTab('rejected')"
+      >
+        Rechazadas
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form class="flex flex-wrap items-end gap-3">
+      <div class="min-w-[180px] flex-1">
+        <input type="text" placeholder="Folio..." />
+      </div>
+
+      <div class="w-full sm:w-[160px]">
+        <input type="date" />
+      </div>
+
+      <div class="w-full sm:w-[130px]">
+        <input type="time" />
+      </div>
+
+      <div class="w-full sm:w-[130px]">
+        <input type="time" />
+      </div>
+
+      <div class="w-full sm:w-[200px]">
+        <select>
+          <option value="">Departamento</option>
+          <option>Ventas</option>
+          <option>TI</option>
+          <option>Marketing</option>
+        </select>
+      </div>
+
+      <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
+        <button type="button">Limpiar</button>
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+
+    <div class="mt-4 flex items-center justify-start gap-3">
+      <span class="text-xs text-gray-500">0 activos</span>
+    </div>
+  </section>
