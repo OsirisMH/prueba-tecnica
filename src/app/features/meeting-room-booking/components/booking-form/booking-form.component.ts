@@ -42,8 +42,10 @@ export class BookingFormComponent {
   public readonly departments = useDepartments();
   private readonly createBooking = injectMutation(() => ({
     mutationFn: (body: CreationBookingRecord) => this.service.createBooking(body),
-    onError: () => {
-      this.notification.tError('booking.toast.error');
+    onError: (err: any) => {
+      if (err.error.code === 'CONFLICT') {
+        this.notification.tError('booking.toast.conflict');
+      }
       this.isMutating.set(false);
     },
     onSuccess: (reference: string) => {
@@ -100,7 +102,6 @@ export class BookingFormComponent {
   }
 
   canNextStep3() {
-    // valida solo los campos del step 3 (no todo el form si quieres)
     const c = this.form.controls;
     return c.requester.valid && c.title.valid && c.departmentId.valid;
   }
