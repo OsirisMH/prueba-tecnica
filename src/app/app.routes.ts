@@ -6,7 +6,7 @@ export const routes: Routes = [
     loadChildren: () => import('./features/auth/auth.routes'),
   },
   {
-    path: 'meeting-room-booking',
+    path: '',
     loadChildren: () => import('./features/meeting-room-booking/meeting-room-booking.routes'),
   },
 ];

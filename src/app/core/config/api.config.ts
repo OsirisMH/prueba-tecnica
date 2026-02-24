@@ -10,6 +10,11 @@ export const ROOMS = '/rooms';
 export const DEPARTMENTS = '/departments';
 export const SEARCH = '/search';
 export const AVAILABILITY = '/availability';
+export const LOGIN = '/login';
+export const LOGOUT = '/logout';
+export const REFRESH = '/refresh';
+export const REFERENCE = '/reference';
+export const VALIDATE_ACCESS_TOKEN = '/validate-access-token';
 
 export const urify = (
   ...segments: (string | number)[]

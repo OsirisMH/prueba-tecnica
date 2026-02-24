@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '@core/guards/auth.guard';
+import { roleGuard } from '@core/guards/roles.guard';
 import { AdminLayoutComponent } from '@shared/layout/admin-layout/admin-layout.component';
 import { PublicLayoutComponent } from '@shared/layout/public-layout/public-layout.component';
 
@@ -6,8 +8,8 @@ const meetingRoomBookingRoutes: Routes = [
   {
     path: 'management',
     component: AdminLayoutComponent,
-    data: { roles: ['ADMIN'] },
-    // canActivate: [roleGuard],
+    data: { roles: ['ADMINISTRADOR'] },
+    canActivate: [authGuard, roleGuard],
     children: [
       {
         path: '',

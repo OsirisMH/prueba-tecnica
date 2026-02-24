@@ -47,6 +47,7 @@ export class ModalComponent {
   get tplContext() {
     return {
       ...(this.data.context ?? {}),
+      data: this.data,
       close: (value: any) => this.closeWith(value),
     };
   }

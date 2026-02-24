@@ -54,10 +54,12 @@
       }
     },
     "action": {
-      "login": "Iniciar sesión"
+      "login": "Iniciar sesión",
+      "logout": "Cerrar sesión"
     },
     "toast": {
-      "welcome": "¡Bienvenido de nuevo!"
+      "welcome": "¡Bienvenido de nuevo!",
+      "invalid_credentials": "Usurio y/o contraseña incorrectos"
     }
   },
   "booking": {
@@ -140,6 +142,15 @@
       "error": "No fue posible reservar la sala"
     },
     "table": {
+      "columns": {
+        "reference": "Folio",
+        "room": "Sala",
+        "schedule": "Horario",
+        "department": "Departamento",
+        "requester": "Solicitante",
+        "status": "Estado",
+        "action": "Acción"
+      },
       "empty": "No se encontraron reservas"
     },
     "step": {
@@ -151,6 +162,16 @@
     "header": {
       "search": "Buscar reservas",
       "new": "Nueva reservación"
+    },
+    "management": {
+      "abbreviation": "A",
+      "title": "Administrador",
+      "subtitle": "Consola de administrador",
+      "nav": {
+        "bookings": "Reservas"
+      },
+      "description": "Consola de administrador",
+      "helper": "Administra reservaciones"
     }
   }
 }

@@ -6,12 +6,13 @@ import { MeetingRoomBookingService } from './meeting-room-booking.service';
 import { BookingFilters, BookingRecord } from './meeting-room-booking.types';
 
 import { getRandomEventColor } from '../utils/booking-calendar-utils';
+import { BOOKING, REFERENCE } from '@core/config/api.config';
 
 export function useBookingsQuery(filters: Signal<BookingFilters>) {
   const service = inject(MeetingRoomBookingService);
 
   return injectQuery(() => ({
-    queryKey: ['bookings', filters()],
+    queryKey: [BOOKING, filters()],
     queryFn: async () => {
       const data = await service.searchBookings(filters());
 
@@ -34,11 +35,22 @@ export function useBookingsQuery(filters: Signal<BookingFilters>) {
   }));
 }
 
-export function useBookingByIdQuery(id: number) {
+export function useAdminBookingsQuery(filters: Signal<BookingFilters>) {
   const service = inject(MeetingRoomBookingService);
+
   return injectQuery(() => ({
-    queryKey: ['booking', id],
-    queryFn: () => service.getById(id),
-    enabled: !!id,
+    queryKey: [BOOKING, 'ADMIN', filters()],
+    queryFn: async () => service.searchBookings(filters()),
+    staleTime: 30_000,
+  }));
+}
+
+export function useBookingByReference(reference: Signal<string>) {
+  const service = inject(MeetingRoomBookingService);
+
+  return injectQuery(() => ({
+    queryKey: [BOOKING, REFERENCE, reference()],
+    queryFn: async () => service.getByBookingReference(reference()),
+    staleTime: 30_000,
   }));
 }

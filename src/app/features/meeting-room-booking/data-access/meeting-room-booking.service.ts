@@ -3,9 +3,9 @@ import { inject, Injectable } from '@angular/core';
 
 import { firstValueFrom } from 'rxjs';
 
-import { API_BOOKING_URL, AVAILABILITY, BOOKING, ROOMS, SEARCH, urify } from '@core/config/api.config';
+import { API_BOOKING_URL, AVAILABILITY, BOOKING, REFERENCE, ROOMS, SEARCH, urify } from '@core/config/api.config';
 
-import { BookingFilters, BookingRecord, CreationBookingRecord } from './meeting-room-booking.types';
+import { BookingFilters, BookingRecord, CreationBookingRecord, UpdateBookingRecord } from './meeting-room-booking.types';
 
 @Injectable({
   providedIn: 'root'
@@ -63,5 +63,46 @@ export class MeetingRoomBookingService {
   createBooking(body: CreationBookingRecord) {
     const url = urify(API_BOOKING_URL, BOOKING);
     return firstValueFrom(this.http.post<string>(url, body));
+  }
+
+  updateBooking(body: UpdateBookingRecord) {
+    const url = urify(API_BOOKING_URL, BOOKING, body.reference);
+    return firstValueFrom(this.http.patch<void>(url, body));
+  }
+
+  searchAdminBookings(filters: BookingFilters): Promise<BookingRecord[]> {
+    const url = urify(API_BOOKING_URL, BOOKING);
+    let params = new HttpParams();
+
+    if (filters?.search) {
+      params = params.set('search', filters.search);
+    }
+
+    if (filters?.roomId) {
+      params = params.set('roomId', String(filters.roomId));
+    }
+
+    if (filters?.departmentId) {
+      params = params.set('departmentId', String(filters.departmentId));
+    }
+
+    if (filters?.statusId) {
+      params = params.set('statusId', String(filters.statusId));
+    }
+
+    if (filters?.startsAt) {
+      params = params.set('startsAt', filters.startsAt.toISOString());
+    }
+
+    if (filters?.endsAt) {
+      params = params.set('endsAt', filters.endsAt.toISOString());
+    }
+
+    return firstValueFrom(this.http.get<BookingRecord[]>(url, { params }));
+  }
+
+  getByBookingReference(reference: string): Promise<BookingRecord> {
+    const url = urify(API_BOOKING_URL, BOOKING, REFERENCE, reference);
+    return firstValueFrom(this.http.get<BookingRecord>(url));
   }
 }
